@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استمارة التسجيل | الأكاديمية العالمية للعلوم والتدريب والإدارة</title>
+<style>
+:root{--navy:#1B2A4E;--navy2:#24376b;--line:#d9deea;--bg:#f3f5fa;--red:#c0392b;--wa:#25D366}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:#1c2540;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:20px 16px 26px}
+.hero img{width:112px;height:112px;display:block;margin:0 auto}
+.hero h1{margin:6px 0 2px;font-size:19px;font-weight:700}
+.hero p{margin:0;font-size:14px;color:#d6dcec}
+.wrap{max-width:560px;margin:-14px auto 0;padding:0 14px 30px}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(27,42,78,.10);padding:18px 16px}
+label.f,.f-title{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+.f-title:first-child,label.f:first-child{margin-top:0}
+.req{color:var(--red);margin-inline-start:3px}
+.hint{font-size:12.5px;color:#6a7390;margin:-2px 0 6px}
+input[type=text],input[type=email],input[type=tel],select{width:100%;font:inherit;font-size:16px;padding:12px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#1c2540;outline:none}
+input:focus,select:focus{border-color:var(--navy)}
+input.bad,select.bad{border-color:var(--red)}
+.ltr{direction:ltr;text-align:left}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:block;text-align:center;padding:11px 6px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+.opt input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.opt input:focus-visible+span{outline:2px solid var(--navy2);outline-offset:2px}
+.opts.bad .opt span{border-color:var(--red)}
+.err{color:var(--red);font-size:12.5px;margin-top:4px;display:none}
+.show{display:block}
+button.go{width:100%;margin-top:22px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:14px;cursor:pointer}
+button.go:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+.fail{background:#fdecea;color:#8c2a1f;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px;display:none}
+.done{display:none;min-height:100vh;min-height:100svh;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;text-align:center;padding:20px 20px;flex-direction:column;align-items:center;justify-content:center}
+.done img{width:min(44vw,170px);height:auto}
+.done h2{margin:10px 0 8px;font-size:26px;font-weight:700}
+.done p{margin:0 0 20px;font-size:16px;color:#e3e8f5;max-width:360px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 26px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.wa svg{width:26px;height:26px;fill:#fff}
+.num{margin-top:12px;font-size:14px;color:#c7cfe6;direction:ltr}
+body.sent .hero,body.sent .wrap{display:none}
+body.sent .done{display:flex}
+</style></head><body>
+<header class="hero"><img src="logo.png" alt="IATMS"><h1>استمارة التسجيل</h1><p>الأكاديمية العالمية للعلوم والتدريب والإدارة</p></header>
+<main class="wrap"><form class="card" id="f" novalidate autocomplete="on">
+<label class="f" for="n_ar">الاسم باللغة العربية<span class="req">*</span></label>
+<input type="text" id="n_ar" name="n_ar" autocomplete="name" required><div class="err">من فضلك اكتب الاسم</div>
+
+<label class="f" for="n_en">الاسم باللغة الإنجليزية<span class="req">*</span></label>
+<input type="text" id="n_en" name="n_en" class="ltr" autocomplete="off" required><div class="err">من فضلك اكتب الاسم</div>
+
+<label class="f" for="wa">رقم الهاتف المفعل على واتساب<span class="req">*</span></label>
+<div class="hint">اكتب الرقم مع رمز الدولة، مثال: 966501234567</div>
+<input type="tel" id="wa" name="wa" class="ltr" inputmode="tel" autocomplete="tel" required><div class="err">من فضلك اكتب رقم واتساب صحيح مع رمز الدولة</div>
+
+<div class="f-title">الدرجة المناسبة لحضرتك<span class="req">*</span></div>
+<div class="opts" id="deg">
+<label class="opt"><input type="radio" name="deg" value="دبلوم"><span>دبلوم</span></label>
+<label class="opt"><input type="radio" name="deg" value="بكالوريوس"><span>بكالوريوس</span></label>
+<label class="opt"><input type="radio" name="deg" value="ماجستير"><span>ماجستير</span></label>
+<label class="opt"><input type="radio" name="deg" value="دكتوراه"><span>دكتوراه</span></label>
+<label class="opt" style="grid-column:1/-1"><input type="radio" name="deg" value="محاضرة مجانية"><span>محاضرة مجانية</span></label>
+</div><div class="err" id="deg_e">من فضلك اختار الدرجة</div>
+
+<label class="f" for="ref">رقم شخص رشحك لنا</label>
+<input type="text" id="ref" name="ref" class="ltr" inputmode="tel" autocomplete="off">
+
+<label class="f" for="em">البريد الإلكتروني<span class="req">*</span></label>
+<input type="email" id="em" name="em" class="ltr" inputmode="email" autocomplete="email" required><div class="err">من فضلك اكتب بريد إلكتروني صحيح</div>
+
+<label class="f" for="co">الدولة<span class="req">*</span></label>
+<input type="text" id="co" name="co" autocomplete="country-name" required><div class="err">من فضلك اكتب الدولة</div>
+
+<label class="f" for="na">الجنسية<span class="req">*</span></label>
+<input type="text" id="na" name="na" autocomplete="off" required><div class="err">من فضلك اكتب الجنسية</div>
+
+<label class="f" for="src">من فين عرفت عننا؟</label>
+<select id="src" name="src"><option value="">اختار</option><option>واتساب</option><option>تيليجرام</option><option>تويتر</option><option>سناب شات</option><option>من خلال أحد أعضاء الأكاديمية</option><option>imo</option></select>
+
+<div class="hp" aria-hidden="true"><label>website<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+<div class="fail" id="fail">حصلت مشكلة أثناء الإرسال. اتأكد من الإنترنت وحاول تاني، أو كلمنا على واتساب: <a href="https://wa.me/966543014583">966543014583</a></div>
+<button class="go" id="go" type="submit">تسجيل</button>
+</form></main>
+
+<section class="done" id="done" aria-live="polite">
+<img src="logo.png" alt="IATMS">
+<h2>تم التسجيل بنجاح ✅</h2>
+<p>شكرًا لتسجيلك معنا. فريق الأكاديمية هيتواصل معاك على واتساب في أقرب وقت.</p>
+<a class="wa" href="https://wa.me/966543014583" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16.03 3C9.4 3 4.02 8.37 4.02 15c0 2.12.55 4.18 1.6 6L4 29l8.2-1.58A12 12 0 0 0 16.03 27C22.65 27 28.03 21.63 28.03 15S22.65 3 16.03 3zm0 21.98c-1.8 0-3.55-.48-5.08-1.4l-.36-.22-4.87.94.98-4.74-.24-.38A9.94 9.94 0 0 1 6.03 15c0-5.5 4.5-9.98 10-9.98S26.03 9.5 26.03 15s-4.5 9.98-10 9.98zm5.47-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.5.71.3 1.26.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>تواصل معنا على واتساب</a>
+<div class="num">wa.me/966543014583</div>
+</section>
+
+<script>
+var ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLSftb-o0O0PptkLlM0hSgzn1efzRROaCPFiM6njK_p1IYrWxNQ/formResponse";
+var f=document.getElementById('f'),go=document.getElementById('go'),fail=document.getElementById('fail');
+function bad(el,on){el.classList.toggle('bad',on);var e=el.nextElementSibling;while(e&&!e.classList.contains('err')){e=e.nextElementSibling}if(e)e.classList.toggle('show',on)}
+function val(){
+  var ok=true,first=null;
+  function chk(id,test){var el=document.getElementById(id),v=el.value.trim(),g=test(v);bad(el,!g);if(!g){ok=false;if(!first)first=el}}
+  chk('n_ar',function(v){return v.length>1});
+  chk('n_en',function(v){return v.length>1});
+  chk('wa',function(v){var d=v.replace(/[\s\-\+\(\)]/g,'').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632});return /^\d{7,15}$/.test(d)});
+  chk('em',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)});
+  chk('co',function(v){return v.length>1});
+  chk('na',function(v){return v.length>1});
+  var d=f.querySelector('input[name=deg]:checked');document.getElementById('deg').classList.toggle('bad',!d);document.getElementById('deg_e').classList.toggle('show',!d);
+  if(!d){ok=false;if(!first)first=document.getElementById('deg')}
+  if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
+  return ok}
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();fail.style.display='none';
+  if(document.getElementById('hp').value){document.body.classList.add('sent');return}
+  if(!val())return;
+  var wa=document.getElementById('wa').value.trim().replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632});
+  var data={n_ar:n_ar.value.trim(),n_en:n_en.value.trim(),wa:wa,deg:f.querySelector('input[name=deg]:checked').value,ref:ref.value.trim(),em:em.value.trim(),co:co.value.trim(),na:na.value.trim(),src:src.value};
+  go.disabled=true;go.textContent='جاري الإرسال...';
+  var p=new URLSearchParams();
+  p.append('entry.1438803266',data.n_ar);p.append('entry.1651103777',data.n_en);p.append('entry.1967782860',data.wa);
+  p.append('entry.221966758',data.deg);p.append('entry.1106848180',data.ref);p.append('entry.731900251',data.em);
+  p.append('entry.912011207',data.co);p.append('entry.2048789768',data.na);if(data.src)p.append('entry.1747658804',data.src);
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
+   .then(function(){document.body.classList.add('sent');window.scrollTo(0,0)})
+   .catch(function(){fail.style.display='block';go.disabled=false;go.textContent='تسجيل'});
+});
+</script>
+</body></html>
