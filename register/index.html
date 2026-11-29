@@ -121,8 +121,9 @@ f.addEventListener('submit',function(ev){
   p.append('entry.1438803266',data.n_ar);p.append('entry.1651103777',data.n_en);p.append('entry.1967782860',data.wa);
   p.append('entry.221966758',data.deg);p.append('entry.1106848180',data.ref);p.append('entry.731900251',data.em);
   p.append('entry.912011207',data.co);p.append('entry.2048789768',data.na);if(data.src)p.append('entry.1747658804',data.src);
+  function showDone(){var d=document.querySelector('.done');document.body.classList.add('sent');window.scrollTo(0,0);try{var io=new IntersectionObserver(function(es){var e=es[es.length-1];var t=e.intersectionRect?e.intersectionRect.top:0;d.style.paddingTop=Math.max(56,Math.round(t)+40)+'px';io.disconnect()});io.observe(document.documentElement)}catch(x){}}
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
-   .then(function(){document.body.classList.add('sent');window.scrollTo(0,0)})
+   .then(showDone)
    .catch(function(){fail.style.display='block';go.disabled=false;go.textContent='تسجيل'});
 });
 </script>
