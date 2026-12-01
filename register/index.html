@@ -69,6 +69,9 @@ body.sent .done{display:flex}
 <label class="opt" style="grid-column:1/-1"><input type="radio" name="deg" value="محاضرة مجانية"><span>محاضرة مجانية</span></label>
 </div><div class="err" id="deg_e">من فضلك اختار الدرجة</div>
 
+<div id="sp_w" style="display:none"><label class="f" for="sp">التخصص المطلوب</label>
+<input type="text" id="sp" name="sp" autocomplete="off" placeholder="مثال: إدارة أعمال، علم نفس، قانون"></div>
+
 <label class="f" for="ref">رقم شخص رشحك لنا</label>
 <input type="text" id="ref" name="ref" class="ltr" inputmode="tel" autocomplete="off">
 
@@ -114,6 +117,7 @@ function val(){
   if(!d){ok=false;if(!first)first=document.getElementById('deg')}
   if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
   return ok}
+(function(){var w=document.getElementById('sp_w');function t(){var d=f.querySelector('input[name=deg]:checked');w.style.display=(d&&d.value!=='محاضرة مجانية')?'block':'none'}f.querySelectorAll('input[name=deg]').forEach(function(r){r.addEventListener('change',t)})})();
 f.addEventListener('submit',function(ev){
   ev.preventDefault();fail.style.display='none';
   if(document.getElementById('hp').value){document.body.classList.add('sent');return}
@@ -124,7 +128,7 @@ f.addEventListener('submit',function(ev){
   var p=new URLSearchParams();
   p.append('entry.1438803266',data.n_ar);p.append('entry.1651103777',data.n_en);p.append('entry.1967782860',data.wa);
   p.append('entry.221966758',data.deg);p.append('entry.1106848180',data.ref);p.append('entry.731900251',data.em);
-  p.append('entry.912011207',data.co);p.append('entry.2048789768',data.na);if(data.src)p.append('entry.1747658804',data.src);
+  if(sp.value.trim()&&document.getElementById('sp_w').style.display!=='none')p.append('entry.216865930',sp.value.trim());p.append('entry.912011207',data.co);p.append('entry.2048789768',data.na);if(data.src)p.append('entry.1747658804',data.src);
   function showDone(){try{window.goatcounter&&goatcounter.count({event:true,path:'form-submitted',title:'Form submitted'})}catch(x){}var d=document.querySelector('.done');document.body.classList.add('sent');window.scrollTo(0,0);try{var io=new IntersectionObserver(function(es){var e=es[es.length-1];var t=e.intersectionRect?e.intersectionRect.top:0;d.style.paddingTop=Math.max(56,Math.round(t)+40)+'px';io.disconnect()});io.observe(document.documentElement)}catch(x){}}
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
    .then(showDone)
