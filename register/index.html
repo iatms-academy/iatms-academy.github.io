@@ -134,7 +134,7 @@ f.addEventListener('submit',function(ev){
 ;(function(){var M={'966':'أهلاً وسهلاً بأهل المملكة العربية السعودية الحبيبة 🇸🇦','971':'أهلاً وسهلاً بأهل الإمارات العربية المتحدة الحبيبة 🇦🇪','973':'أهلاً وسهلاً بأهل مملكة البحرين الحبيبة 🇧🇭','965':'أهلاً وسهلاً بأهل دولة الكويت الحبيبة 🇰🇼','974':'أهلاً وسهلاً بأهل دولة قطر الحبيبة 🇶🇦','968':'أهلاً وسهلاً بأهل سلطنة عُمان الحبيبة 🇴🇲'};
 var w=document.getElementById('wa'),b=document.getElementById('welcome');
 function upd(){var d=w.value.replace(/[\s\-\+\(\)]/g,'').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/^00/,'');var m=d.length>=3&&M[d.slice(0,3)];if(m){b.textContent=m;b.classList.add('show')}else{b.classList.remove('show')}}
-w.addEventListener('input',upd);w.addEventListener('change',upd)})();
+['input','change','keyup','paste','blur','focus','compositionend'].forEach(function(e){w.addEventListener(e,function(){setTimeout(upd,0)})});setInterval(upd,400);upd()})();
 </script>
 <script data-goatcounter="https://iatms.goatcounter.com/count" async src="//gc.zgo.at/count.js">
 </script>
