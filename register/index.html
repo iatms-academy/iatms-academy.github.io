@@ -49,7 +49,7 @@ body.sent .done{display:flex}
 
 .code-box{margin:0 0 16px;background:#fff;color:#1B2A4E;border-radius:16px;padding:16px 14px;max-width:360px;width:100%;box-shadow:0 10px 26px rgba(0,0,0,.22);text-align:center}
 .code-box .ct{margin:0 0 8px;font-size:14px;font-weight:700;color:#6a7390}
-.code-box .cv{direction:ltr;font-family:"Courier New",Consolas,monospace;font-size:29px;font-weight:700;letter-spacing:3px;color:#1B2A4E;background:#f3f5fa;border:1.5px dashed #c9a24a;border-radius:12px;padding:10px 6px;margin:0 0 10px;user-select:all;-webkit-user-select:all;cursor:text}
+.code-box .cv{direction:ltr;font-family:"Courier New",Consolas,monospace;font-size:27px;font-weight:700;letter-spacing:1.5px;color:#1B2A4E;background:#f3f5fa;border:1.5px dashed #c9a24a;border-radius:12px;padding:10px 6px;margin:0 0 10px;user-select:all;-webkit-user-select:all;cursor:text}
 .code-box .cn{margin:0 0 12px;font-size:14.5px;line-height:1.65;font-weight:600;color:#1c2540}
 .code-box .cb{display:flex;gap:8px;flex-wrap:wrap}
 .code-box .cb button,.code-box .cb a{flex:1 1 138px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;color:#fff}
@@ -137,13 +137,13 @@ body.sent .done{display:flex}
 var ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLSftb-o0O0PptkLlM0hSgzn1efzRROaCPFiM6njK_p1IYrWxNQ/formResponse";
 var f=document.getElementById('f'),go=document.getElementById('go'),fail=document.getElementById('fail');
 /* entry id of the discount-code question on the Google Form; empty = not carried into the sheet */
-var ENTRY_CODE="";
+var ENTRY_CODE="entry.939762776";
 var WA_NUM="966543014583";
 function genCode(){
-  var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="",b=new Uint8Array(5),i;
-  if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(b)}else{for(i=0;i<5;i++)b[i]=Math.floor(Math.random()*256)}
-  for(i=0;i<5;i++)s+=A.charAt(b[i]%A.length);
-  return "IAT-"+s;
+  var n,i;
+  if(window.crypto&&crypto.getRandomValues){var b=new Uint32Array(1);crypto.getRandomValues(b);n=b[0]%9000}else{n=Math.floor(Math.random()*9000)}
+  n=1000+(n%9000);
+  return "IATMS "+n;
 }
 function waLink(c){return "https://wa.me/"+WA_NUM+"?text="+encodeURIComponent("السلام عليكم، أنا سجلت في استمارة الأكاديمية.\nكود الخصم بتاعي: "+c+"\nعايز أحصل على خصم 50%.")}
 function showCode(c){
